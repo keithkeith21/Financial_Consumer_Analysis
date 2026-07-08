@@ -141,11 +141,11 @@ SELECT
     coalesce(c.consumer_complaint_narrative, 'missing') as consumer_complaint_narrative
 FROM consumer_complaints c
 LEFT JOIN dim_products p ON 
-    trim(lower(c.product)) = p.product AND 
-    trim(lower(coalesce(c.sub_product, 'missing'))) = p.sub_product
-LEFT JOIN dim_issues i
-ON TRIM(LOWER(COALESCE(c.issue,'unknown'))) = i.issue
-AND TRIM(LOWER(COALESCE(NULLIF(c.sub_issue,''),'unknown'))) = i.sub_issue
+   TRIM(LOWER(COALESCE(NULLIF(c.product, ''),'unknown'))) as product and
+   TRIM(LOWER(COALESCE(nullif(c.sub_product, ''), 'missing'))) as sub_product = p.sub_product
+LEFT JOIN dim_issues i on
+    TRIM(LOWER(COALESCE(nullif(issue, ''),'unknown'))) as issue and
+    TRIM(LOWER(COALESCE(nullif(sub_issue, ''),'unknown'))) as sub_issue = i.sub_issue
 LEFT JOIN dim_companies comp ON 
     c.company = comp.company AND 
     COALESCE(c.company_public_response, 'missing') = comp.company_public_response AND
