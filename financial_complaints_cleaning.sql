@@ -1,6 +1,4 @@
--- ========================================================
--- 1. STAGING: DATA STAGING FILES EXTRACTION PIPELINE
--- ========================================================
+
 
 LOAD DATA INFILE 'C:\\ProgramData\\MySQL\\MySQL Server 8.0\\Uploads\\consumer_complaints' 
 INTO TABLE consumer_complaints 
@@ -9,9 +7,6 @@ ENCLOSED BY '"'
 LINES TERMINATED BY '\r\n'
 IGNORE 1 ROWS;
 
--- ========================================================
--- 2. SCHEMATICS: DIMENSION TABLES ARCHITECTURE SETUP
--- ========================================================
 
 CREATE TABLE dim_issues (
     issue_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -113,9 +108,7 @@ FROM (
     SELECT date_sent_to_company FROM consumer_complaints WHERE date_sent_to_company IS NOT NULL AND date_sent_to_company <> ''
 ) dates;
 
--- ========================================================
--- 3. CORE ARCHITECTURE: MAIN FACT TABLE SETUP
--- ========================================================
+
 
 CREATE TABLE fact_complaints (
     complaint_id INT PRIMARY KEY,
@@ -132,9 +125,6 @@ CREATE TABLE fact_complaints (
     consumer_complaint_narrative TEXT 
 );
 
--- ========================================================
--- 4. CORRELATION & EXECUTION: DEPENDENCIES JOIN LOADING
--- ========================================================
 
 INSERT INTO fact_complaints
 SELECT 
