@@ -1,7 +1,7 @@
 # Financial Consumer Complaints: Data Warehousing & Analytics
  
 **By:** Jasfher Pantoja
-**Role:** Data Analyst
+
 **Tools:** MySQL (ETL & Modeling), Power BI (Visualization & DAX)
  
 ---
