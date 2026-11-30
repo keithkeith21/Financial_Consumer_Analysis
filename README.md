@@ -116,7 +116,7 @@ I developed custom DAX measures to calculate key performance indicators (KPIs) d
 
 The final output is an interactive dashboard that translates complex data into clear business insights.
 
-[![Financial Consumer Complaints Executive Dashboard](dashboard.png)](dashboard.png)
+[![Financial Consumer Complaints Executive Dashboard](Screenshot 2026-05-13 021226.png)](dashboard.png)
 
 *Click the image to view it in full size.*
 
